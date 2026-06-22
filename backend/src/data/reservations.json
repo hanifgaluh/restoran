@@ -1,0 +1,14 @@
+[
+  {
+    "id": "reservation-001",
+    "customer_name": "Dina Prameswari",
+    "phone": "081234567890",
+    "reservation_date": "2026-06-25",
+    "reservation_time": "19:00",
+    "number_of_people": 4,
+    "notes": "Meja dekat jendela jika tersedia.",
+    "status": "pending",
+    "created": "2026-06-22T10:10:00.000Z",
+    "updated": "2026-06-22T10:10:00.000Z"
+  }
+]

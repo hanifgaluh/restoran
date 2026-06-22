@@ -1,0 +1,46 @@
+[
+  {
+    "id": "menu-001",
+    "name": "Nasi Goreng Kampung",
+    "category": "Makanan",
+    "price": 28000,
+    "description": "Nasi goreng dengan bumbu rumahan, telur, ayam suwir, dan acar segar.",
+    "image": "https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=900&q=80",
+    "is_available": true,
+    "created": "2026-06-22T10:00:00.000Z",
+    "updated": "2026-06-22T10:00:00.000Z"
+  },
+  {
+    "id": "menu-002",
+    "name": "Sate Ayam Madura",
+    "category": "Makanan",
+    "price": 35000,
+    "description": "Sate ayam dengan bumbu kacang gurih, lontong, dan bawang goreng.",
+    "image": "https://images.unsplash.com/photo-1529563021893-cc83c992d75d?auto=format&fit=crop&w=900&q=80",
+    "is_available": true,
+    "created": "2026-06-22T10:00:00.000Z",
+    "updated": "2026-06-22T10:00:00.000Z"
+  },
+  {
+    "id": "menu-003",
+    "name": "Es Teh Rempah",
+    "category": "Minuman",
+    "price": 18000,
+    "description": "Teh dingin dengan aroma kayu manis, serai, dan jeruk nipis.",
+    "image": "https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&w=900&q=80",
+    "is_available": true,
+    "created": "2026-06-22T10:00:00.000Z",
+    "updated": "2026-06-22T10:00:00.000Z"
+  },
+  {
+    "id": "menu-004",
+    "name": "Pisang Goreng Madu",
+    "category": "Dessert",
+    "price": 22000,
+    "description": "Pisang goreng renyah dengan madu dan taburan wijen.",
+    "image": "https://images.unsplash.com/photo-1608755728617-aefab37d2edd?auto=format&fit=crop&w=900&q=80",
+    "is_available": false,
+    "created": "2026-06-22T10:00:00.000Z",
+    "updated": "2026-06-22T10:00:00.000Z"
+  }
+]

@@ -1,0 +1,11 @@
+{
+  "id": "restaurant-info-001",
+  "name": "Rasa Nusantara",
+  "description": "Restoran keluarga yang menyajikan menu khas Indonesia dengan bahan segar dan suasana hangat.",
+  "address": "Jl. Kuliner No. 8, Yogyakarta",
+  "phone": "0812-3456-7890",
+  "email": "halo@rasanusantara.test",
+  "opening_hours": "Senin - Minggu, 10.00 - 22.00",
+  "instagram": "@rasanusantara",
+  "maps_url": "https://www.google.com/maps?q=Yogyakarta&output=embed"
+}
