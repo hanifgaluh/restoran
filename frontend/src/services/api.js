@@ -21,11 +21,34 @@ async function request(path, options = {}) {
 export const api = {
   getMenus: () => request('/menus'),
   getMenuById: (id) => request(`/menus/${id}`),
+  createMenu: (menu) =>
+    request('/menus', {
+      method: 'POST',
+      body: JSON.stringify(menu),
+    }),
+  updateMenu: (id, menu) =>
+    request(`/menus/${id}`, {
+      method: 'PUT',
+      body: JSON.stringify(menu),
+    }),
+  deleteMenu: (id) =>
+    request(`/menus/${id}`, {
+      method: 'DELETE',
+    }),
   getReservations: () => request('/reservations'),
   createReservation: (reservation) =>
     request('/reservations', {
       method: 'POST',
       body: JSON.stringify(reservation),
+    }),
+  updateReservationStatus: (id, status) =>
+    request(`/reservations/${id}/status`, {
+      method: 'PUT',
+      body: JSON.stringify({ status }),
+    }),
+  deleteReservation: (id) =>
+    request(`/reservations/${id}`, {
+      method: 'DELETE',
     }),
   getRestaurantInfo: () => request('/restaurant-info'),
   sendChatMessage: (message) =>

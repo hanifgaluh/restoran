@@ -10,5 +10,17 @@
     "status": "pending",
     "created": "2026-06-22T10:10:00.000Z",
     "updated": "2026-06-22T10:10:00.000Z"
+  },
+  {
+    "id": "reservation-002",
+    "customer_name": "Hanif",
+    "phone": "08123456789",
+    "reservation_date": "2026-06-23",
+    "reservation_time": "21:30",
+    "number_of_people": 3,
+    "notes": "1 bangku tambahan",
+    "status": "confirmed",
+    "created": "2026-06-22T15:36:20.622Z",
+    "updated": "2026-06-22T15:36:28.608Z"
   }
 ]

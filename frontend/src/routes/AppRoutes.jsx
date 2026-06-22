@@ -1,4 +1,5 @@
 import { Navigate, Route, Routes } from 'react-router-dom';
+import ProtectedRoute from '../components/ProtectedRoute.jsx';
 import AdminLayout from '../layouts/AdminLayout.jsx';
 import PublicLayout from '../layouts/PublicLayout.jsx';
 import AdminDashboardPage from '../pages/AdminDashboardPage.jsx';
@@ -21,11 +22,13 @@ export default function AppRoutes() {
       </Route>
 
       <Route path="/admin/login" element={<AdminLoginPage />} />
-      <Route path="/admin" element={<AdminLayout />}>
-        <Route index element={<Navigate to="/admin/dashboard" replace />} />
-        <Route path="dashboard" element={<AdminDashboardPage />} />
-        <Route path="menus" element={<AdminMenusPage />} />
-        <Route path="reservations" element={<AdminReservationsPage />} />
+      <Route element={<ProtectedRoute />}>
+        <Route path="/admin" element={<AdminLayout />}>
+          <Route index element={<Navigate to="/admin/dashboard" replace />} />
+          <Route path="dashboard" element={<AdminDashboardPage />} />
+          <Route path="menus" element={<AdminMenusPage />} />
+          <Route path="reservations" element={<AdminReservationsPage />} />
+        </Route>
       </Route>
     </Routes>
   );
