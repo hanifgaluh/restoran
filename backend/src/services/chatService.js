@@ -1,32 +1,38 @@
-import { getMenus } from './menuService.js';
-import { getRestaurantInfo } from './restaurantInfoService.js';
+import { generateRestaurantReply } from './geminiService.js';
 
-export async function getChatReply(message = '') {
-  const normalizedMessage = message.toLowerCase();
-  const info = await getRestaurantInfo();
+const MAX_MESSAGE_LENGTH = 500;
 
-  if (normalizedMessage.includes('menu') || normalizedMessage.includes('makan') || normalizedMessage.includes('minum')) {
-    const menus = await getMenus();
-    const menuNames = menus
-      .filter((menu) => menu.is_available)
-      .slice(0, 3)
-      .map((menu) => menu.name)
-      .join(', ');
-
-    return `Beberapa menu yang tersedia saat ini: ${menuNames}. Silakan buka halaman Menu untuk daftar lengkap.`;
+export function validateChatMessage(message) {
+  if (typeof message !== 'string') {
+    return {
+      isValid: false,
+      message: 'Pesan harus berupa teks',
+      error: 'Invalid message',
+    };
   }
 
-  if (normalizedMessage.includes('jam') || normalizedMessage.includes('buka')) {
-    return `Restoran buka ${info.opening_hours}.`;
+  if (!message.trim()) {
+    return {
+      isValid: false,
+      message: 'Pesan tidak boleh kosong',
+      error: 'Invalid message',
+    };
   }
 
-  if (normalizedMessage.includes('lokasi') || normalizedMessage.includes('alamat')) {
-    return `Lokasi restoran berada di ${info.address}.`;
+  if (message.trim().length > MAX_MESSAGE_LENGTH) {
+    return {
+      isValid: false,
+      message: `Pesan maksimal ${MAX_MESSAGE_LENGTH} karakter`,
+      error: 'Message too long',
+    };
   }
 
-  if (normalizedMessage.includes('reservasi') || normalizedMessage.includes('booking')) {
-    return 'Reservasi bisa dibuat melalui halaman Reservasi dengan mengisi nama, kontak, tanggal, jam, dan jumlah orang.';
-  }
+  return {
+    isValid: true,
+    value: message.trim(),
+  };
+}
 
-  return 'Saya bisa membantu menjawab pertanyaan seputar menu, jam buka, lokasi, dan reservasi restoran.';
+export async function getChatReply(message) {
+  return generateRestaurantReply(message);
 }

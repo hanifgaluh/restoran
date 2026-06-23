@@ -83,7 +83,7 @@ Mengambil informasi profil, kontak, jam operasional, dan lokasi restoran.
 
 ### POST `/chat`
 
-Mengirim pesan ke chatbot dummy restoran.
+Mengirim pesan ke chatbot restoran. Frontend hanya memanggil endpoint backend ini; Gemini API dipanggil dari backend.
 
 Request body:
 
@@ -93,12 +93,31 @@ Request body:
 }
 ```
 
-Response data:
+Response sukses:
 
 ```json
 {
-  "reply": "Restoran buka Senin - Minggu, 10.00 - 22.00."
+  "success": true,
+  "message": "Chatbot berhasil membalas pesan",
+  "data": {
+    "reply": "Restoran buka setiap hari pukul 10.00 sampai 22.00."
+  }
 }
 ```
 
-Catatan: endpoint ini belum memakai Gemini API asli.
+Response gagal jika API key belum diisi:
+
+```json
+{
+  "success": false,
+  "message": "Gemini API key belum dikonfigurasi",
+  "error": "Missing GEMINI_API_KEY"
+}
+```
+
+Validasi:
+
+- `message` wajib ada
+- `message` harus string
+- `message` tidak boleh kosong
+- `message` maksimal 500 karakter

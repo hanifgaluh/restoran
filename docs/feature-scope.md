@@ -15,27 +15,24 @@
   - `/admin/menus`
   - `/admin/reservations`
 - Backend Express dengan CORS dan dotenv
-- Endpoint dummy:
+- Endpoint backend:
   - `GET /api/menus`
   - `GET /api/menus/:id`
   - `POST /api/reservations`
   - `GET /api/reservations`
   - `GET /api/restaurant-info`
-  - `POST /api/chat`
+  - `POST /api/chat` dengan Gemini API melalui backend
 - Data dummy JSON:
   - `backend/src/data/menus.json`
   - `backend/src/data/reservations.json`
   - `backend/src/data/restaurantInfo.json`
-- Chatbot floating widget dengan response dummy
+- Chatbot floating widget dengan integrasi Gemini API melalui backend
 - Dokumentasi awal project dan API
 
 ## Fitur yang Belum Dikerjakan
 
 - Integrasi PocketBase
 - Login admin asli
-- CRUD menu penuh dari admin
-- Ubah status reservasi dari admin
-- Integrasi Gemini API asli
 - Upload gambar menu
 - Testing otomatis
 

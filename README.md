@@ -2,7 +2,7 @@
 
 Website company profile restoran sederhana menggunakan React, Vite, Tailwind CSS, dan Express JS.
 
-Tahap awal project ini memakai data dummy JSON di backend agar fitur utama bisa berjalan cepat tanpa konfigurasi PocketBase atau Gemini API asli.
+Project ini memakai data dummy JSON di backend untuk menu, reservasi, dan informasi restoran. Chatbot sudah diarahkan ke Gemini API melalui backend Express.
 
 ## Struktur Project
 
@@ -27,6 +27,15 @@ cd backend
 cp .env.example .env
 npm install
 npm run dev
+```
+
+Isi konfigurasi backend di `backend/.env`:
+
+```env
+PORT=5002
+CLIENT_URL=http://localhost:5173
+GEMINI_API_KEY=isi_api_key_gemini
+GEMINI_MODEL=gemini-3.5-flash
 ```
 
 Backend berjalan di:
@@ -77,9 +86,17 @@ VITE_API_BASE_URL=http://localhost:5002/api
 ## Catatan Tahap Awal
 
 - Data menu dan reservasi masih memakai file JSON di `backend/src/data`.
-- Endpoint `/api/chat` masih menggunakan response dummy berbasis keyword.
-- PocketBase dan Gemini API belum diintegrasikan.
+- Endpoint `/api/chat` memanggil Gemini API dari backend dengan konteks restoran dan menu dari JSON.
+- PocketBase belum diintegrasikan.
 - API key tidak di-hardcode dan disiapkan melalui `.env`.
+
+## Tes Chatbot
+
+```bash
+curl -X POST http://localhost:5002/api/chat \
+  -H "Content-Type: application/json" \
+  -d '{"message":"Restoran buka jam berapa?"}'
+```
 
 ## Batasan Scope
 
